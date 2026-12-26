@@ -5,7 +5,7 @@ description: Plan, build, audit, and verify Windows and macOS desktop applicatio
 
 # Desktop distribution
 
-Inspect the project, release configuration, target platforms, available artifacts and existing evidence before advising. Respect the existing stack and the user’s specified scope. Work through the [pre-release checklist](references/pre-release-checklist.md) before any build leaves the team, and use [release guidance](references/release-guidance.md) for detailed checks. Apply product-specific examples only when relevant.
+Inspect the project, release configuration, target platforms, available artifacts and existing evidence before advising. Respect the existing stack and the user’s specified scope. Work through the [pre-release checklist](references/pre-release-checklist.md) before any build leaves the team, and use [release guidance](references/release-guidance.md) for detailed checks. Apply only the checks that fit the project.
 
 ## Choose the work
 
