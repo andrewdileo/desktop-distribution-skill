@@ -213,7 +213,7 @@ Use two repositories, or two clearly separated areas, with one direction of trav
 2. Export from the committed revision only, through the allowlist and content scan, and record the source commit in the export.
 3. In distribution: test the build tools, package in the clean environment, start the packaged app, then make the installer.
 4. Install over the previous version on a clean computer and check settings, projects and the data choice.
-5. Commit the refreshed distribution repository, naming the version and source commit.
+5. Commit the refreshed distribution repository, naming the version and source commit. Then rebuild from that clean commit, so the build people receive names its exact source.
 6. Sign, tag and publish only with the owner's approval.
 
 - [ ] Run steps 2 and 3 with one command that stops at the first failure and publishes nothing.
