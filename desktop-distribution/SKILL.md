@@ -5,7 +5,7 @@ description: Plan, build, audit, and verify Windows and macOS desktop applicatio
 
 # Desktop distribution
 
-Inspect the project, release configuration, target platforms, available artifacts and existing evidence before advising. Respect the existing stack and the user’s specified scope. Work through the [pre-release checklist](references/pre-release-checklist.md) before any build leaves the team, and use [release guidance](references/release-guidance.md) for detailed checks. Apply only the checks that fit the project.
+Inspect the project, release configuration, target platforms, available artifacts and existing evidence before advising. Respect the existing stack and the user’s specified scope. Work through the [pre-release checklist](references/pre-release-checklist.md) before any build leaves the team, and use [release guidance](references/release-guidance.md) for detailed checks. Apply only the checks that fit the project. For any application that collects, or could offer to collect, usage data, follow the [usage data standard](references/usage-data.md): sharing is opt-in, and IP addresses and media sources are never collected.
 
 ## Choose the work
 
@@ -20,6 +20,8 @@ Identify source revision, actual stack, architecture, build dependencies, existi
 For Windows inspect package contents, target architectures, signing and timestamp, executable mitigations where applicable, and installation and upgrade behavior. For macOS inspect the bundle, nested binaries, architecture slices, signing, entitlements and hardened runtime, plus notarization, stapling and Gatekeeper where required for the chosen channel. Test on supported clean systems when available. Verify user data and rollback behavior. Protect signing credentials and do not embed secrets in distributed clients.
 
 For protection work, define what needs protection and the threat model. Compare applicable compilation, obfuscation and integrity options against compatibility, licensing, performance and supportability. Have the user select among material tradeoffs. Inspect and test the final protected build and explain residual exposure; no client-side control guarantees secrecy.
+
+For a first beta, follow the order of work in the pre-release checklist: signing identities first, then safe crash reports, a signed installer and a privacy policy before anyone is invited.
 
 Before the first build for anyone outside the team, strip comments, docstrings and internal notes from the generated copy only. Keep them in the development source, keep required third-party notices, and prove the stripped copy behaves the same. While a project is still internal, recommend deferring this step.
 
