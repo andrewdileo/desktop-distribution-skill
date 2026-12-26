@@ -25,4 +25,6 @@ For a first beta, follow the order of work in the pre-release checklist: signing
 
 Before the first build for anyone outside the team, strip comments, docstrings and internal notes from the generated copy only. Keep them in the development source, keep required third-party notices, and prove the stripped copy behaves the same. While a project is still internal, recommend deferring this step.
 
+Keep development and distribution separate: raw source and guidance in one place, generated and protected copies, installer and signing in the other, with updates travelling one way through a single tested command. Follow checklist sections 14 to 18 for code protection, the installer, dependencies, legal documents and that update path.
+
 Classify failures and rerun the smallest useful scope, followed by affected release checks. Report exact blockers and unperformed checks. A successful build or user selection alone does not establish release readiness. Keep distribution, publication and external mutations within the user's authorization.

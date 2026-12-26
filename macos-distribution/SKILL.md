@@ -23,6 +23,8 @@ Review dependency inventory, licenses, notices, secret and vulnerability scans, 
 
 Obtain signing identities before inviting beta users, sign in a protected pipeline, and change nothing after signing. Ask before sending any crash report, build it from an allowlist, and remove usernames, paths, media names and network addresses. Keep usage sharing opt-in, separate from crash reports, and never collect IP addresses or media sources. Publish a privacy policy covering the app and its website before collecting anything.
 
+Compile protected modules on a Mac for each architecture; machine code from Windows cannot be reused. Because a disk image has no installer pages, show the licence agreement, privacy policy and separate data choice once inside the app, never during live work.
+
 ## macOS verification
 
 Identify the channel, supported macOS versions and Intel or Apple silicon targets. Use a suitable macOS build environment. Inspect the exported app bundle, resources, architecture slices, nested libraries, frameworks, helpers, plugins and dynamic library paths. Verify the applicable signing identity and nested signatures, entitlements and Hardened Runtime. For direct distribution, assess notarization requirements, submit the final signed artifact when authorized, inspect results, staple where supported, and verify the final downloadable artifact with Apple tools. Confirm Gatekeeper behavior on a clean Mac with quarantine intact. Test claimed architectures and any supported translation mode separately. Verify permissions, Retina scaling, upgrade and removal, and preserve user projects. Do not treat project settings or a local debug launch as proof of distribution readiness. Use current Apple documentation for channel-specific requirements.

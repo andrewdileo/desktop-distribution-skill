@@ -14,7 +14,7 @@ Do this for the first build given to anyone outside the team, and for every one 
 - [ ] Prove equivalence: compare the parsed program before and after, ignoring comments and docstrings, then run the test suite and launch the app from the stripped copy.
 - [ ] Preserve line numbers, or keep a private mapping, so crash reports still lead to the right source line.
 - [ ] Scan the final package for leftovers: internal document names, developer paths, names and email addresses, ticket links, TODO notes, agent instructions, source maps and co-author lines. Fail the build on a match.
-- [ ] Record that stripping removes explanations, not logic. Decide separately whether minifying, bundling or native compilation is worth its cost.
+- [ ] Record that stripping removes explanations, not logic. Then choose a protection level in section 14.
 
 ## 2. Separate shared from internal documentation
 
@@ -134,14 +134,105 @@ Offer this in every application. Follow the [usage data standard](usage-data.md)
 - [ ] Give a contact, an effective date, how to make a privacy request, and how changes are announced. Ask again before collecting anything new.
 - [ ] Compare the policy with the running app and site before each release. Obtain qualified review before publishing.
 
-## 14. Order of work for a first beta
+## 14. Protect the code
+
+Signing proves who made a build and that it was not altered. It hides nothing. Treat protection as a separate decision, made before the installer is tested, because it changes the program being installed.
+
+Measure first: unpack your own package and list what can be read, including scripts, bytecode, function and variable names, docstrings and page files. Then choose the lowest level that meets the goal.
+
+| Level | What it does | What stays exposed | Main cost |
+|---|---|---|---|
+| 1. Strip | Removes comments, docstrings and notes | All logic and names | Very low |
+| 2. Minify | Compacts page scripts and styles, shortens local names | Logic, shared names, text | Private source needed to read faults |
+| 3. Compile selected modules | Turns the most valuable modules into machine code, for example Python with Cython | Text, function names and behaviour; everything not compiled | A compiler per platform, and a full retest |
+| 4. Compile the whole application | Same, for all code, for example with Nuitka | Text and data, unless a paid option covers them | Longer builds and more compatibility risk |
+| 5. Commercial obfuscation | Makes analysis slower | Determined analysis still succeeds | Licence cost, antivirus false alarms, harder support |
+
+- [ ] Start with levels 1 and 2 for every outside build. Add level 3 for modules that hold the real know-how.
+- [ ] Do not count packing an interpreter with bytecode as protection. The packager's own tools can read it back.
+- [ ] Keep page scripts free of anything secret. They stay readable at every level; move sensitive logic into compiled modules or a service.
+- [ ] Make protection a build switch, applied to a staging copy. The raw source never changes, and one flag turns it off when tracing a fault.
+- [ ] Compile on each target platform. Machine code from one system does not run on another.
+- [ ] Leave out of compilation: the entry file, files read or started by path, and modules whose framework inspects their classes, until tested.
+- [ ] Give the packager an explicit list of what compiled modules import. It cannot see inside them.
+- [ ] Strip docstrings from your own code only. Some libraries need theirs, and removing them can stop the packaged app from starting.
+- [ ] Find code that reads its own files as text before minifying them.
+- [ ] Run the full test suite and the packaged app at the chosen level, and compare results with the plain build. A copy that works from source can still fail once packaged.
+- [ ] Check licences: compiled or bundled builds must still let users replace components where a licence requires it.
+- [ ] Never ship keys, passwords or signing material, at any level.
+
+## 15. Installer
+
+- [ ] Prefer a per-user install without administrator rights unless the app needs a driver or service.
+- [ ] Refuse to install over a running copy, and never close it for the user when it may be doing live work.
+- [ ] Show the licence agreement for acceptance, then the privacy policy, then any data choice on its own page.
+- [ ] Leave data sharing unticked on a first install. On an upgrade, show the current choice. Write the setting only when it changes. Silent installs switch nothing on.
+- [ ] Replace old program files on upgrade so that leftovers cannot load. Keep projects, settings and licences.
+- [ ] State what uninstall removes and keeps, and test it. Remove usage and crash records.
+- [ ] Do not claim a file extension another product already uses.
+- [ ] Put a clear mark such as `UNSIGNED` in the file name of any build that must not be handed out.
+- [ ] Make a signed build fail on: uncommitted changes, unprotected code, missing parts, internal files, unfinished legal text, a wrong publisher or a missing timestamp.
+- [ ] Sign the uninstaller too, then read every signature back from the finished files.
+- [ ] Offer a test mode that installs beside the real product under another name.
+- [ ] Check the installer tool's own licence for commercial use.
+
+## 16. Dependencies on the user's computer
+
+- [ ] List everything a clean computer lacks: language runtime, compiler runtimes, browser engine, media tools, native libraries and drivers.
+- [ ] Bundle what is essential. Otherwise, detect it and say plainly what is missing, what it is for and where to get it.
+- [ ] Package from a clean environment with pinned versions. A developer's own environment adds unapproved packages unnoticed and hides missing ones.
+- [ ] Fail the build when an essential file is absent or an unapproved component is present.
+- [ ] Build or obtain media tools under a licence you can ship. Never ship the copy installed on a developer's machine.
+- [ ] Install without an internet connection where practical.
+- [ ] List optional extras inside the app with what each adds and whether it was found.
+- [ ] Never tell users to install something that a packaged app cannot load.
+
+## 17. Licence agreement, privacy policy and read me
+
+- [ ] Write all three in plain language, keep them with the source, and ship the same text in the app, installer and website.
+- [ ] In the agreement cover: beta status, permitted use, restrictions, ownership of the user's work, safety limits, third-party rights, AI services, feedback, warranty, liability, ending and governing law.
+- [ ] Carve out third-party licences from the restrictions. Some guarantee rights to modify or examine components.
+- [ ] Keep accepting the agreement separate from consenting to data collection. One must not imply the other.
+- [ ] In the policy and beside the choice say: what is collected, why, what is never collected, where it goes, how long it is kept, and how to see, stop and delete it.
+- [ ] Say so plainly when nothing is sent yet. Test that the claim is true.
+- [ ] In the read me cover: requirements, first steps, optional extras, safety, expected system warnings, how to report a problem and how to uninstall.
+- [ ] Mark unknown facts such as contact, jurisdiction and liability limit as unfinished, and block signed builds while any remain.
+- [ ] Obtain qualified legal review before anyone outside the team accepts them.
+
+## 18. Pass updates from development to distribution
+
+Use two repositories, or two clearly separated areas, with one direction of travel.
+
+| Development repository | Distribution repository |
+|---|---|
+| Raw source, comments, tests, guidance, agent instructions | Generated, protected source |
+| The export tool and its allowlist | Build, installer and signing tools, and their tests |
+| All feature work, by people and agents | Release tags and approved downloads |
+
+1. Change, test and commit in development. Raise the version.
+2. Export from the committed revision only, through the allowlist and content scan, and record the source commit in the export.
+3. In distribution: test the build tools, package in the clean environment, start the packaged app, then make the installer.
+4. Install over the previous version on a clean computer and check settings, projects and the data choice.
+5. Commit the refreshed distribution repository, naming the version and source commit.
+6. Sign, tag and publish only with the owner's approval.
+
+- [ ] Run steps 2 and 3 with one command that stops at the first failure and publishes nothing.
+- [ ] Never edit generated files in distribution. Fix the source and export again. Keep hand-maintained build tools in one named folder that the export never touches.
+- [ ] Tell agents this rule in the project's instruction file, including which repository they may edit.
+- [ ] Replace generated content completely on each export, so removed files disappear. History keeps the earlier versions.
+- [ ] Keep built programs out of version control. Attach approved installers to a release with their checksum.
+- [ ] Refresh distribution for each beta, not after every commit. Build a trial copy whenever packaging, dependencies or file loading change.
+- [ ] Trace any reported fault from the version shown in the app to the source commit, and rebuild without protection to confirm whether protection caused it.
+- [ ] Keep the previous approved installer for rollback.
+
+## 19. Order of work for a first beta
 
 Start by listing what the app has now and what is missing for builds, signing, crash records, usage data and privacy. Then work in this order, adjusting it to the project:
 
 1. Apply for signing identities, since validation takes the longest.
 2. Clean the log, record hard crashes and add **Save report to file**.
-3. Add the installer, signing and notarization to the build pipeline.
-4. Publish the reviewed privacy policy.
+3. Choose the code protection level, set up the development-to-distribution path, then add the installer, signing and notarization.
+4. Publish the reviewed licence agreement and privacy policy.
 5. Invite the first beta users. They can send saved reports by hand.
 6. Add in-app report sending, then the usage switch and its server.
 
