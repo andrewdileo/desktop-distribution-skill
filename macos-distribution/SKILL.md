@@ -17,6 +17,8 @@ Inspect the actual stack, source revision, target architecture, release channel,
 
 Define the protection threat model and compare applicable compilation, obfuscation and integrity approaches for compatibility, licensing, performance and support. Let the user decide material tradeoffs. Inspect and test the protected artifact, retain matching private debug information and describe remaining exposure. Never embed credentials in the client or promise that client-side protection guarantees secrecy.
 
+Before the first build for anyone outside the team, strip comments, docstrings and internal notes from the generated copy only, using a parser for each language. Keep them in the development source, keep required third-party notices, and preserve line numbers or a private mapping. Prove the stripped copy parses to the same program and passes its tests, then scan the package for internal names, paths and documents.
+
 Review dependency inventory, licenses, notices, secret and vulnerability scans, update authenticity, data migration, backup and rollback as applicable. Test clean installation, first launch, core workflows, offline use, upgrade, recovery and removal on supported configurations where available. Keep user data safe. Report unperformed checks and blockers. A successful build alone does not establish release readiness. Publishing and other external actions require the user's authorization.
 
 ## macOS verification
