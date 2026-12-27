@@ -166,6 +166,9 @@ Measure first: unpack your own package and list what can be read, including scri
 - [ ] Prefer a per-user install without administrator rights unless the app needs a driver or service.
 - [ ] Refuse to install over a running copy, and never close it for the user when it may be doing live work.
 - [ ] Show the licence agreement for acceptance, then the privacy policy, then any data choice on its own page.
+- [ ] When the product requires a separate legal acknowledgment, display the applicable versioned text and require a separate affirmative action before installation or first use. Preserve rights under applicable law and third-party licences; do not imply that all reverse engineering is illegal. Do not treat an unattended install as a person's acknowledgment.
+- [ ] If acceptance records are required, retain the exact agreement and acknowledgment or a verifiable reference to archived versions, the acceptance event, software version and time. Make offline behavior and write failures explicit; test refusal, offline install, upgrades and changed text. A local receipt may be deleted or altered and does not prove the person's identity. Design retention, access, privacy notices and any central collection for the actual jurisdiction and deployment.
+- [ ] Inspect the actual macOS package: a DMG can contain an interactive installer, or it can distribute an app directly. Put any required acknowledgment in the installer or an appropriate first-use flow, and test that path on macOS. Apply equivalent checks to Linux if supported.
 - [ ] Leave data sharing unticked on a first install. On an upgrade, show the current choice. Write the setting only when it changes. Silent installs switch nothing on.
 - [ ] Replace old program files on upgrade so that leftovers cannot load. Keep projects, settings and licences.
 - [ ] State what uninstall removes and keeps, and test it. Remove usage and crash records.

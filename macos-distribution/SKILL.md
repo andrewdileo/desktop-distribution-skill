@@ -23,7 +23,7 @@ Review dependency inventory, licenses, notices, secret and vulnerability scans, 
 
 Obtain signing identities before inviting beta users, sign in a protected pipeline, and change nothing after signing. Ask before sending any crash report, build it from an allowlist, and remove usernames, paths, media names and network addresses. Keep usage sharing opt-in, separate from crash reports, and never collect IP addresses or media sources. Publish a privacy policy covering the app and its website before collecting anything.
 
-Compile protected modules on a Mac for each architecture; machine code from Windows cannot be reused. Because a disk image has no installer pages, show the licence agreement, privacy policy and separate data choice once inside the app, never during live work.
+Compile protected modules on a Mac for each architecture; machine code from Windows cannot be reused. Inspect the actual DMG: it may contain an interactive installer or distribute an app directly. Where the product requires agreement or a separate acknowledgment, present it in the installer or an appropriate first-use flow, before use and never during live work. Keep any privacy choice separate. If acceptance records are required, design and test offline recording, failure handling, retention and any disclosed central collection; a local receipt alone does not establish the person's identity.
 
 ## macOS verification
 
