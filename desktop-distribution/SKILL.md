@@ -7,6 +7,8 @@ description: Plan, build, audit, and verify Windows and macOS desktop applicatio
 
 Inspect the project, release configuration, target platforms, available artifacts and existing evidence before advising. Respect the existing stack and the user’s specified scope. Work through the [pre-release checklist](references/pre-release-checklist.md) before any build leaves the team, and use [release guidance](references/release-guidance.md) for detailed checks. Apply only the checks that fit the project. For any application that collects, or could offer to collect, usage data, follow the [usage data standard](references/usage-data.md): sharing is opt-in, and IP addresses and media sources are never collected.
 
+For repeatable native builds, encrypted delivery, protected updates and private diagnostics, see [compilation and deployment](references/compilation-and-deployment.md).
+
 ## Choose the work
 
 When invoked without a specific task, offer a context-aware menu and wait for the user to select. Recommend two or three next actions with brief reasons grounded in observed evidence. Include assess readiness, prepare a build, run release checks, improve binary protection, review signing and distribution, and plan a release. Allow a custom selection. When a task is already clear, begin it directly.
